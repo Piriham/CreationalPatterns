@@ -1,0 +1,87 @@
+class Pizza {
+    String size;
+    String base;
+    String crust;
+    Boolean tomato;
+    Boolean capsicum;
+    Boolean mushroom;
+    Boolean cheese;
+   // calling builder to use for constructor
+    private Pizza(Builder b) {
+        this.size = b.size;
+        this.base = b.base;
+        this.crust = b.crust;
+        this.tomato = b.tomato;
+        this.capsicum = b.capsicum;
+        this.mushroom = b.mushroom;
+        this.cheese = b.cheese;
+    }
+    public void describe() {
+        System.out.println("Pizza -> Size: " + size
+            + ", Base: " + base
+            + ", Crust: " + crust
+            + ", Tomato: " + tomato
+            + ", Capsicum: " + capsicum
+            + ", Mushrooms: " + mushroom
+            + ", Cheese: " + cheese
+            );
+    }
+    public static class Builder {
+        String size; // required
+        String base = "maida";
+        String crust = "thin";
+        Boolean tomato = false;
+        Boolean capsicum = false;
+        Boolean mushroom = true;
+        Boolean cheese = true;
+        // required - hence constructor, not method
+        Builder (String size) {
+            this.size = size;
+        }
+        Builder base(String base) {
+            this.base = base;
+            return this;
+        }
+        Builder crust(String crust) {
+            this.crust = crust;
+            return this;
+        }
+        Builder tomato(Boolean tomato) {
+            this.tomato = tomato;
+            return this;
+        }
+        Builder capsicum(Boolean capsicum) {
+            this.capsicum = capsicum;
+            return this;
+        }
+        Builder cheese(Boolean cheese) {
+            this.cheese = cheese;
+            return this;
+        }
+        Builder mushroom(Boolean mushroom) {
+            this.mushroom = mushroom;
+            return this;
+        }
+        // final step to create the pizza
+        Pizza build() {
+            return new Pizza(this);
+        }
+    }
+}
+public class BuilderPattern {
+    public static void main(String[] args) {
+    Pizza p1 = new Pizza.Builder("Large")
+                        .cheese(true)
+                        .capsicum(true)
+                        .build();
+    p1.describe();
+    System.out.println("--------------------");
+    Pizza p2 = new Pizza.Builder("Medium")
+                        .cheese(true)
+                        .base("Wheat")
+                        .tomato(true)
+                        .build();
+    p2.describe();
+    System.out.println("---------------------");
+    }
+}
